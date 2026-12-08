@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Karrie's December Posts | Approval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f2ea; --paper:#fffdf9; --ink:#141414; --body:#3d3934; --muted:#7a7268;
+  --gold:#b8873f; --gold-l:#e0be84; --line:#e6ddcf; --dark:#121212;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--body);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--ink);font-weight:600;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{background:var(--dark);color:#eee}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.top img{height:44px;width:auto;display:block}
+.top a.btn{font-size:14px}
+.hero{background:var(--dark);color:#e9e3d8;padding:36px 0 56px}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);font-weight:600}
+.hero h1{color:#fff;font-size:clamp(34px,5.6vw,56px);margin:12px 0 14px;max-width:820px}
+.hero p{max-width:640px;font-size:17px;color:#cfc8bc}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.stat{border:1px solid #3a352e;border-radius:999px;padding:8px 16px;font-size:14px;color:#e9e3d8}
+.stat b{color:var(--gold-l);font-weight:600}
+
+.how{margin-top:-28px}
+.how .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.how h3{font-size:18px;margin-bottom:4px}
+.how p{font-size:14.5px;color:var(--body)}
+.how .n{font-family:"Playfair Display",serif;color:var(--gold);font-size:28px;line-height:1}
+
+/* filters */
+.bar{position:sticky;top:0;z-index:5;background:rgba(247,242,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:34px}
+.bar .wrap{display:flex;gap:8px;padding-top:12px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.bar .wrap::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font:500 14px Inter,sans-serif;color:var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* weeks */
+.week{padding:40px 0 8px}
+.week h2{font-size:28px;margin-bottom:4px}
+.week .sub{color:var(--muted);font-size:15px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+
+.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.post .meta{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 0}
+.date{font-weight:600;color:var(--ink);font-size:14.5px}
+.badge{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--gold-l);color:#8a6327;background:#fbf4e7}
+.post h3{font-size:20px;padding:6px 16px 12px}
+.media{background:#0f0f0f;position:relative}
+.media video,.media img{display:block;width:100%;height:auto}
+.media.reel video{aspect-ratio:9/16;object-fit:cover;max-height:620px;margin:0 auto;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#111;font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.nav.prev{left:10px}.nav.next{right:10px}
+.nav[disabled]{opacity:0;pointer-events:none}
+.count{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;padding:3px 9px;border-radius:999px}
+.dots{display:flex;gap:6px;justify-content:center;padding:10px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:#d8cfc1}
+.dots i.on{background:var(--gold)}
+
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.cap-label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cap{white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:var(--body);max-height:160px;overflow:hidden;position:relative}
+.cap.open{max-height:none}
+.cap:not(.open)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(transparent,var(--paper))}
+.more{align-self:flex-start;background:none;border:0;color:#8a6327;font:600 14px Inter,sans-serif;cursor:pointer;padding:0}
+.actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 16px;font:600 14.5px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--ink);min-height:44px}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:transparent;color:var(--ink)}
+.btn.gold{background:transparent;color:var(--gold-l);border-color:var(--gold-l)}
+.actions .btn{flex:1}
+.btn svg{width:16px;height:16px}
+
+/* tips */
+.tips{padding:56px 0 30px}
+.tips h2{font-size:30px;margin-bottom:18px}
+.tipgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.tip h3{font-size:19px;margin-bottom:8px}
+.tip ul,.tip ol{padding-left:20px;font-size:14.5px}
+.tip li{margin:5px 0}
+footer{padding:30px 0 50px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:760px){
+  .how .card{grid-template-columns:1fr;gap:16px}
+  .tipgrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr}
+  .top img{height:36px}
+  .top a.btn{padding:9px 12px;font-size:13px}
+  .hero{padding:26px 0 50px}
+}
+
+/* approval additions */
+.prog{position:sticky;top:0;z-index:6;background:rgba(247,242,234,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.prog .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.prog .txt{font-weight:600;color:var(--ink);font-size:14.5px;white-space:nowrap}
+.prog .track{flex:1;height:6px;background:#e6ddcf;border-radius:99px;overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--gold);transition:width .3s}
+.prog a.btn{min-height:38px;padding:8px 14px;font-size:13.5px}
+.how .card{grid-template-columns:repeat(3,1fr)}
+.decide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:10px;min-height:46px;font:600 14px Inter,sans-serif;color:var(--ink);cursor:pointer;padding:8px 6px}
+.opt[aria-pressed="true"][data-v="approve"]{background:#1f5f3f;border-color:#1f5f3f;color:#fff}
+.opt[aria-pressed="true"][data-v="change"]{background:#b8873f;border-color:#b8873f;color:#fff}
+.opt[aria-pressed="true"][data-v="skip"]{background:#5b544b;border-color:#5b544b;color:#fff}
+.note{width:100%;min-height:70px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px/1.45 Inter,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.note:focus,.field:focus{outline:2px solid var(--gold-l);outline-offset:1px}
+.note.need{border-color:#b8873f;background:#fffaf0}
+.post.done-approve{border-color:#9cc3ae}
+.post.done-change{border-color:#e0be84}
+.post.done-skip{opacity:.8}
+.status{font-size:12.5px;font-weight:600;color:var(--muted)}
+.finish{padding:50px 0 30px}
+.finish .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;max-width:760px}
+.finish h2{font-size:30px;margin-bottom:6px}
+.finish p{margin-bottom:16px}
+.finish label{display:block;font-weight:600;color:var(--ink);font-size:14.5px;margin:14px 0 6px}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:15px Inter,sans-serif;background:#fff;color:var(--ink)}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.summary span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;background:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row .btn{flex:1;min-width:200px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.err{color:#9b2c2c;font-size:14px;margin-top:10px;min-height:1em}
+.thanks{display:none;text-align:left}
+.thanks.show{display:block}
+@media (max-width:760px){
+  .prog a.btn{display:none}
+  .finish .card{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="media/kklogo.webp" alt="Karrie Kelley Real Estate, HomeSmart One Realty" width="400" height="112">
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Dec 7, 2026 to Jan 3, 2027</div>
+    <h1>Your December posts are ready for a look</h1>
+    <p>Go through each post, tap Approve, Change it or Skip, and leave a note if you want anything different. When you're done, hit Send at the bottom. Nothing gets posted until you approve it.</p>
+    <div class="stats">
+      <span class="stat"><b>17</b> posts</span>
+      <span class="stat"><b>8</b> reels</span>
+      <span class="stat"><b>5</b> photo posts</span>
+      <span class="stat"><b>4</b> carousels</span>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <div class="card">
+      <div><div class="n">1</div><h3>Watch and read</h3><p>Play the reels, swipe the carousels and open the full caption if you want to read it all.</p></div>
+      <div><div class="n">2</div><h3>Tap your answer</h3><p>Approve it, ask for a change, or skip it. Notes are optional, but tell us what to change if you pick Change it.</p></div>
+      <div><div class="n">3</div><h3>Send it back</h3><p>Hit Send at the bottom. It opens an email to Josh with your answers filled in, so you just tap Send.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="prog" role="status" aria-live="polite">
+  <div class="wrap">
+    <span class="txt" id="progTxt">0 of 17 reviewed</span>
+    <div class="track"><div class="fill" id="progFill"></div></div>
+    <a class="btn dark" href="#finish">Go to Send</a>
+  </div>
+</div>
+
+<main class="wrap" id="weeks"></main>
+
+<section class="finish" id="finish">
+  <div class="wrap">
+    <div class="card">
+      <div id="formBox">
+        <h2>All set?</h2>
+        <p>Here's where you're at. Anything you haven't answered yet will show as not reviewed.</p>
+        <div class="summary" id="summary"></div>
+        <label for="gen">Anything else? General notes for the month</label>
+        <textarea id="gen" class="note" placeholder="Optional. Timing, topics you want added, anything on your mind."></textarea>
+        <label for="nm">Your name</label>
+        <input id="nm" class="field" value="Karrie Kelley" autocomplete="name">
+        <div class="row">
+          <button class="btn light" id="approveRest">Approve everything I haven't marked</button>
+          <button class="btn dark" id="sendBtn">Send my answers</button>
+        </div>
+        <div class="err" id="err"></div>
+      </div>
+      <div class="thanks" id="thanks">
+        <h2>Almost done</h2>
+        <p>Your email app should have opened with your answers already filled in. Just hit Send there. If it didn't open, tap Copy my answers and text them to Josh.</p>
+        <div class="summary" id="summary2"></div>
+        <textarea id="copyBox" class="note" readonly style="min-height:120px;margin-top:10px"></textarea>
+        <div class="row"><button class="btn dark" id="copyBtn">Copy my answers</button><button class="btn light" id="again">Make more changes</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">Prepared by Launchkit Marketing for Karrie Kelley Real Estate.</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const WEEKS=[
+  {t:'Week 1',d:'Dec 7 to Dec 13',codes:['R1','C1','R8','S1','R2']},
+  {t:'Week 2',d:'Dec 14 to Dec 20',codes:['R3','S2','C2','R4']},
+  {t:'Week 3',d:'Dec 21 to Dec 27',codes:['S3','R5','S4','C3']},
+  {t:'Week 4',d:'Dec 28 to Jan 3',codes:['R6','S5','R7','C4']},
+];
+const LABEL={Reel:'Reel',Static:'Photo post',Carousel:'Carousel'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2000)}
+let state={};
+state.posts=state.posts||{};
+const persist=()=>{};
+let ALL=[];
+
+function mediaHTML(p){
+  if(p.kind==='Reel') return `<div class="media reel"><video controls playsinline preload="none" poster="media/reels/${p.file}.jpg" src="media/reels/${p.file}.mp4"></video></div>`;
+  if(p.kind==='Static') return `<div class="media"><img loading="lazy" src="media/posts/${p.file}.jpg" alt="${esc(p.title)}" width="720" height="900"></div>`;
+  const imgs=[1,2,3,4,5,6,7].map(i=>`<img loading="lazy" src="media/posts/${p.file}/0${i}.jpg" alt="${esc(p.title)}, slide ${i} of 7" width="720" height="900">`).join('');
+  return `<div class="media car"><div class="slides">${imgs}</div><button class="nav prev" aria-label="Previous slide" disabled>&#8249;</button><button class="nav next" aria-label="Next slide">&#8250;</button><span class="count">1 / 7</span></div><div class="dots">${'<i></i>'.repeat(7)}</div>`;
+}
+const STAT={approve:'Approved',change:'Change requested',skip:'Skipped'};
+function paint(code){
+  const el=document.querySelector(`.post[data-code="${code}"]`);if(!el)return;
+  const v=(state.posts[code]||{}).decision||'';
+  el.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  el.classList.remove('done-approve','done-change','done-skip');if(v)el.classList.add('done-'+v);
+  el.querySelector('.status').textContent=STAT[v]||'Not reviewed yet';
+  const n=el.querySelector('.note');n.classList.toggle('need',v==='change'&&!n.value.trim());
+  n.placeholder=v==='change'?'What should we change?':'Optional note';
+}
+function progress(){
+  const c={approve:0,change:0,skip:0};ALL.forEach(p=>{const v=(state.posts[p.code]||{}).decision;if(c[v]!==undefined)c[v]++});
+  const done=c.approve+c.change+c.skip, left=ALL.length-done;
+  document.getElementById('progTxt').textContent=`${done} of ${ALL.length} reviewed`;
+  document.getElementById('progFill').style.width=(ALL.length?done/ALL.length*100:0)+'%';
+  const html=`<span>${c.approve} approved</span><span>${c.change} to change</span><span>${c.skip} skipped</span><span>${left} not reviewed</span>`;
+  document.getElementById('summary').innerHTML=html;document.getElementById('summary2').innerHTML=html;
+  document.getElementById('approveRest').disabled=left===0;
+}
+
+fetch('posts.json').then(r=>r.json()).then(posts=>{
+  ALL=posts;const by=Object.fromEntries(posts.map(p=>[p.code,p]));
+  const root=document.getElementById('weeks');
+  root.innerHTML=WEEKS.map(w=>`<section class="week"><h2>${w.t}</h2><div class="sub">${w.d}</div><div class="grid">${w.codes.map(c=>{const p=by[c];return `
+    <article class="post" data-kind="${p.kind}" data-code="${c}">
+      <div class="meta"><span class="date">${esc(p.date)}</span><span class="badge">${LABEL[p.kind]}</span></div>
+      <h3>${esc(p.title)}</h3>
+      ${mediaHTML(p)}
+      <div class="body">
+        <div class="cap-label">Caption</div>
+        <div class="cap">${esc(p.caption)}</div>
+        <button class="more">Show full caption</button>
+        <div class="status" aria-live="polite"></div>
+        <div class="decide" role="group" aria-label="Your answer for ${esc(p.title)}">
+          <button class="opt" data-v="approve" aria-pressed="false">Approve</button>
+          <button class="opt" data-v="change" aria-pressed="false">Change it</button>
+          <button class="opt" data-v="skip" aria-pressed="false">Skip</button>
+        </div>
+        <textarea class="note" aria-label="Note for ${esc(p.title)}" placeholder="Optional note">${esc((state.posts[c]||{}).notes||'')}</textarea>
+      </div>
+    </article>`}).join('')}</div></section>`).join('');
+  posts.forEach(p=>paint(p.code));progress();
+  document.getElementById('gen').value=state.general_notes||'';
+  if(state.name)document.getElementById('nm').value=state.name;
+
+  root.addEventListener('click',e=>{
+    const o=e.target.closest('.opt');
+    if(o){const code=o.closest('.post').dataset.code;const cur=state.posts[code]||{};cur.decision=cur.decision===o.dataset.v?'':o.dataset.v;state.posts[code]=cur;persist();paint(code);progress();
+      if(cur.decision==='change')o.closest('.post').querySelector('.note').focus();return}
+    const mo=e.target.closest('.more');
+    if(mo){const cap=mo.previousElementSibling;cap.classList.toggle('open');mo.textContent=cap.classList.contains('open')?'Show less':'Show full caption';return}
+    const nv=e.target.closest('.nav');
+    if(nv){const s=nv.parentElement.querySelector('.slides');s.scrollBy({left:(nv.classList.contains('next')?1:-1)*s.clientWidth,behavior:'smooth'})}
+  });
+  root.addEventListener('input',e=>{
+    if(!e.target.classList.contains('note'))return;const code=e.target.closest('.post').dataset.code;
+    const cur=state.posts[code]||{};cur.notes=e.target.value;state.posts[code]=cur;persist();paint(code);
+  });
+  document.querySelectorAll('.media.car').forEach(m=>{
+    const s=m.querySelector('.slides'),cnt=m.querySelector('.count'),dots=m.nextElementSibling.querySelectorAll('i'),pv=m.querySelector('.prev'),nx=m.querySelector('.next');
+    const upd=()=>{const i=Math.round(s.scrollLeft/s.clientWidth);cnt.textContent=`${i+1} / 7`;dots.forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=i===0;nx.disabled=i===6};
+    s.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+  });
+  document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>{if(o!==v)o.pause()})));
+});
+
+document.getElementById('gen').addEventListener('input',e=>{state.general_notes=e.target.value;persist()});
+document.getElementById('nm').addEventListener('input',e=>{state.name=e.target.value;persist()});
+document.getElementById('approveRest').addEventListener('click',()=>{
+  ALL.forEach(p=>{const cur=state.posts[p.code]||{};if(!cur.decision){cur.decision='approve';state.posts[p.code]=cur;paint(p.code)}});persist();progress();toast('Marked the rest as approved');
+});
+function buildText(){
+  const L={approve:'Approved',change:'Change it',skip:'Skip','':'Not reviewed'};
+  const name=document.getElementById('nm').value||'Karrie';
+  let t=`December post answers from ${name}\n\n`;
+  ALL.forEach(p=>{const c=state.posts[p.code]||{};t+=`${p.code} | ${p.date} | ${p.title}: ${L[c.decision||'']}\n`;if((c.notes||'').trim())t+=`   Note: ${c.notes.trim()}\n`});
+  const g=document.getElementById('gen').value.trim();if(g)t+=`\nGeneral notes: ${g}\n`;
+  return t;
+}
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const err=document.getElementById('err');err.textContent='';
+  const missing=ALL.filter(p=>{const c=state.posts[p.code]||{};return c.decision==='change'&&!(c.notes||'').trim()});
+  if(missing.length){err.textContent=`Please add a note on what to change for: ${missing.map(p=>p.title).join(', ')}.`;document.querySelector(`.post[data-code="${missing[0].code}"]`).scrollIntoView({behavior:'smooth',block:'center'});return}
+  const body=buildText();
+  document.getElementById('copyBox').value=body;
+  window.location.href='mailto:josh@launchkitmarketing.com?subject='+encodeURIComponent('Karrie December post approvals')+'&body='+encodeURIComponent(body);
+  document.getElementById('formBox').style.display='none';document.getElementById('thanks').classList.add('show');
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const v=document.getElementById('copyBox').value;
+  try{await navigator.clipboard.writeText(v);toast('Copied. Paste it in a text to Josh')}catch(e){const b=document.getElementById('copyBox');b.select();toast('Press and hold to copy')}
+});
+document.getElementById('again').addEventListener('click',()=>{document.getElementById('thanks').classList.remove('show');document.getElementById('formBox').style.display='';window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
